@@ -1,0 +1,911 @@
+{
+  "summary": {
+    "bm25": {
+      "en": {
+        "n": 12,
+        "hit1": 4,
+        "hit5": 5,
+        "empty": 0,
+        "mrr5": 0.3611
+      },
+      "hi": {
+        "n": 12,
+        "hit1": 0,
+        "hit5": 0,
+        "empty": 12,
+        "mrr5": 0
+      },
+      "hinglish": {
+        "n": 12,
+        "hit1": 2,
+        "hit5": 4,
+        "empty": 2,
+        "mrr5": 0.2361
+      },
+      "all": {
+        "n": 36,
+        "hit1": 6,
+        "hit5": 9,
+        "empty": 14,
+        "mrr5": 0.1991
+      }
+    },
+    "combined": {
+      "en": {
+        "n": 12,
+        "hit1": 9,
+        "hit5": 10,
+        "empty": 0,
+        "mrr5": 0.7917
+      },
+      "hi": {
+        "n": 12,
+        "hit1": 6,
+        "hit5": 8,
+        "empty": 1,
+        "mrr5": 0.5625
+      },
+      "hinglish": {
+        "n": 12,
+        "hit1": 8,
+        "hit5": 8,
+        "empty": 1,
+        "mrr5": 0.6667
+      },
+      "all": {
+        "n": 36,
+        "hit1": 23,
+        "hit5": 26,
+        "empty": 2,
+        "mrr5": 0.6736
+      }
+    }
+  },
+  "sha256": {
+    "parth/kb.py": "d4ab255823778156ee846f01ed50da469dfc9018e3ffdc4c1f84cbac9b6dffc7",
+    "parth/retrieve.py": "ead1c0cdd6e8198eb14620fb24175092767c1f3cc6cd0e578ced83f293c31882",
+    "kb/verses.json": "65df658c597a95565beaf8eaa42623aa1ee3408f8e49dafaed778b3107d25728",
+    "kb/chapters.json": "d6f0f96d42da5d14b9b913a692c640d3a6c2cce76be7bc561d2d0e2dfb16befa",
+    "kb/situations.json": "d7a802de813d66de5ebe568f8566cd267561d92542a66807c4cc8fca3dc0d993",
+    "kb/translations/swarupananda.json": "ce60bc81386265d98f7fe589e2f40863205427b8dc8b095aad5a6df6de17d099",
+    "prompts.tsv": "208dc896e54a42082aef9479d71896c808bd7bddf566de0212de722122bc34c2"
+  },
+  "results": [
+    {
+      "topic": "outcomes",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "8.25",
+        "8.24",
+        "18.70",
+        "8.28",
+        "17.15"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "outcomes",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "2.47",
+        "2.49",
+        "2.50",
+        "3.19",
+        "4.20"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "outcomes",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "outcomes",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.47",
+        "2.49",
+        "2.50",
+        "3.19",
+        "4.20"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "outcomes",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "2.47",
+        "9.28",
+        "2.49",
+        "18.7",
+        "4.14"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "outcomes",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "2.47",
+        "2.49",
+        "2.50",
+        "3.19",
+        "4.20"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "attention",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "6.26",
+        "8.7",
+        "8.27",
+        "12.9",
+        "6.10"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "attention",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "6.26",
+        "6.35",
+        "6.34",
+        "6.10",
+        "6.19"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "attention",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "attention",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "6.26",
+        "6.35",
+        "6.34",
+        "6.10",
+        "6.19"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "attention",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "2.12",
+        "8.2",
+        "8.5",
+        "10.33",
+        "10.30"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "attention",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "6.26",
+        "6.35",
+        "6.34",
+        "6.10",
+        "6.19"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "temper",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "6.30",
+        "18.4",
+        "18.16",
+        "6.14",
+        "11.25"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "temper",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "2.62",
+        "2.63",
+        "5.23",
+        "2.56",
+        "5.26"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "temper",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "temper",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.47",
+        "2.50",
+        "2.48",
+        "3.19",
+        "3.30"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "temper",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "temper",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "comparison",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "4.22",
+        "11.44",
+        "4.3",
+        "12.16",
+        "5.29"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "comparison",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "18.47",
+        "2.47",
+        "2.50",
+        "3.35",
+        "12.13"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "comparison",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "comparison",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "3.35",
+        "18.47",
+        "12.13",
+        "5.18",
+        "13.26"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "comparison",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "11.44",
+        "4.3",
+        "5.29",
+        "14.25",
+        "6.9"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "comparison",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "18.47",
+        "2.47",
+        "2.50",
+        "3.35",
+        "12.13"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "humility",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "15.8",
+        "2.2",
+        "18.66",
+        "5.15",
+        "2.68"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "humility",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "15.8",
+        "2.2",
+        "18.66",
+        "5.15",
+        "2.68"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "humility",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "humility",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.47",
+        "2.49",
+        "2.62",
+        "2.70",
+        "2.55"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "humility",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "4.12",
+        "2.48",
+        "4.22",
+        "6.16",
+        "2.2"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "humility",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "2.48",
+        "2.47",
+        "2.49",
+        "2.50",
+        "3.19"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "offering",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "9.26",
+        "15.8",
+        "4.26",
+        "4.28",
+        "4.25"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "offering",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "9.26",
+        "18.65",
+        "18.66",
+        "9.27",
+        "12.8"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "offering",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "offering",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "9.26",
+        "18.66",
+        "18.65",
+        "12.8",
+        "9.34"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "offering",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "4.26",
+        "4.28",
+        "9.26",
+        "4.25",
+        "12.8"
+      ],
+      "rank": 3
+    },
+    {
+      "topic": "offering",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "9.26",
+        "12.8",
+        "18.66",
+        "18.65",
+        "9.27"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "moderation",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "3.13",
+        "4.30",
+        "3.31",
+        "12.10",
+        "16.22"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "moderation",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "3.13",
+        "4.30",
+        "3.31",
+        "12.10",
+        "16.22"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "moderation",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "moderation",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "moderation",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "10.7",
+        "10.10",
+        "12.9",
+        "12.1",
+        "2.48"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "moderation",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "10.7",
+        "10.10",
+        "12.9",
+        "12.1",
+        "2.48"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "mortality",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "8.6",
+        "2.34",
+        "2.27",
+        "8.2",
+        "8.5"
+      ],
+      "rank": 3
+    },
+    {
+      "topic": "mortality",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "2.12",
+        "2.27",
+        "2.14",
+        "2.16",
+        "2.18"
+      ],
+      "rank": 2
+    },
+    {
+      "topic": "mortality",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "mortality",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.40",
+        "4.10",
+        "2.12",
+        "18.66",
+        "2.14"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "mortality",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "mortality",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "2.40",
+        "4.10",
+        "2.12",
+        "18.66",
+        "2.14"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "craving",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "2.63",
+        "3.35",
+        "12.16",
+        "8.26",
+        "5.2"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "craving",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "2.62",
+        "2.70",
+        "2.55",
+        "3.39",
+        "2.58"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "craving",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "craving",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.62",
+        "2.70",
+        "2.55",
+        "3.39",
+        "3.43"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "craving",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "9.7",
+        "6.40",
+        "18.63",
+        "1.35",
+        "18.60"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "craving",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "2.62",
+        "2.70",
+        "2.55",
+        "3.39",
+        "2.58"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "regret",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "6.41",
+        "2.38",
+        "3.5",
+        "17.23",
+        "6.12"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "regret",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "4.36",
+        "9.30",
+        "18.66",
+        "4.37",
+        "9.31"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "regret",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "regret",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.62",
+        "2.70",
+        "2.55",
+        "4.36",
+        "9.30"
+      ],
+      "rank": 4
+    },
+    {
+      "topic": "regret",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "7.26"
+      ],
+      "rank": null
+    },
+    {
+      "topic": "regret",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "4.36",
+        "9.30",
+        "18.66",
+        "4.37",
+        "9.31"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "steadiness",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "2.48",
+        "4.22",
+        "4.12",
+        "6.16",
+        "6.7"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "steadiness",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "2.48",
+        "2.38",
+        "2.14",
+        "2.15",
+        "2.47"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "steadiness",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "steadiness",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.48",
+        "2.38",
+        "6.26",
+        "2.49",
+        "6.35"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "steadiness",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "2.48",
+        "4.22",
+        "4.12",
+        "6.16",
+        "6.7"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "steadiness",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "2.48",
+        "2.38",
+        "2.14",
+        "2.15",
+        "2.47"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "duty",
+      "lang": "en",
+      "model": "bm25",
+      "top5": [
+        "3.35",
+        "18.47",
+        "6.1",
+        "1.46",
+        "12.1"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "duty",
+      "lang": "en",
+      "model": "combined",
+      "top5": [
+        "3.35",
+        "18.47",
+        "2.7",
+        "2.31",
+        "18.45"
+      ],
+      "rank": 1
+    },
+    {
+      "topic": "duty",
+      "lang": "hi",
+      "model": "bm25",
+      "top5": [],
+      "rank": null
+    },
+    {
+      "topic": "duty",
+      "lang": "hi",
+      "model": "combined",
+      "top5": [
+        "2.7",
+        "3.35",
+        "18.47",
+        "2.31",
+        "18.45"
+      ],
+      "rank": 2
+    },
+    {
+      "topic": "duty",
+      "lang": "hinglish",
+      "model": "bm25",
+      "top5": [
+        "3.19",
+        "18.47",
+        "18.45",
+        "3.35",
+        "18.48"
+      ],
+      "rank": 2
+    },
+    {
+      "topic": "duty",
+      "lang": "hinglish",
+      "model": "combined",
+      "top5": [
+        "3.35",
+        "18.47",
+        "2.7",
+        "2.31",
+        "18.45"
+      ],
+      "rank": 1
+    }
+  ]
+}

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shubham Pandey · Generative AI Engineer</title>
-<meta name="description" content="Shubham Pandey, Generative AI Engineer. I build LLM systems that check their own work: retrieval, document extraction, evaluation and guardrails. Try Samajh, Gita Sarathi and the Hindi cricket commentary engine right on the page.">
+<meta name="description" content="Shubham Pandey, Generative AI Engineer. I build and evaluate AI systems for search and document extraction. Try Samajh, Gita Sarathi and the Hindi cricket commentary engine right on the page.">
 <meta property="og:title" content="Shubham Pandey · Generative AI Engineer">
-<meta property="og:description" content="LLM systems that check their own work. Try the projects right on the page.">
+<meta property="og:description" content="Production RAG, document intelligence and multilingual AI projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amshubh45.github.io/">
 <meta property="og:image" content="https://amshubh45.github.io/assets/og.png">
@@ -17,7 +17,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;700&family=Tiro+Devanagari+Hindi&display=swap">
 <style>
-/* Concept: the page proves the work. A dark "fact-check console" hero, then hands-on demos (Samajh diagnosis, Gita Sarathi verses, cricket commentary) before any résumé-style content. Single column, max 1080px. */
 :root{
   --paper:#F3F4F8; --surface:#FFFFFF; --ink:#0D1224; --muted:#596079; --line:#DCE0EA; --soft:#EEF0F6;
   --amber:#F59E0B; --amber-ink:#9A5B00; --amber-soft:#FFF4DE;
@@ -29,14 +28,6 @@
   --f-hi:"Noto Sans Devanagari", "Hanken Grotesk", sans-serif;
   --f-hi-display:"Tiro Devanagari Hindi", "Noto Sans Devanagari", serif;
   color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --paper:#0A0E1B; --surface:#121829; --ink:#E9ECF6; --muted:#9AA2BE; --line:#262E48; --soft:#171E33;
-    --amber:#F7B23B; --amber-ink:#F7C46B; --amber-soft:#2B2210;
-    --ok:#4CCB8F; --ok-soft:#10291D; --bad:#F07272; --bad-soft:#331616;
-    color-scheme:dark;
-  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -52,34 +43,6 @@ p{margin:0}
 .hi{font-family:var(--f-hi)}
 button{font:inherit;cursor:pointer}
 
-/* ───── nav ───── */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--night-line);color:var(--night-fg)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:14px}
-.brand{font-family:var(--f-display);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.brand i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
-nav ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
-nav ul a{color:var(--night-muted);text-decoration:none;white-space:nowrap}
-nav ul a:hover{color:var(--night-fg)}
-.nav-cta{background:var(--amber);color:#1A1200 !important;padding:6px 12px;border-radius:7px;font-weight:700}
-@media (max-width:640px){nav ul{gap:12px;font-size:13px} nav ul .nav-opt{display:none}}
-@media (max-width:440px){nav ul .opt2,nav ul .long{display:none} .brand{font-size:15px}}
-
-/* ───── hero ───── */
-.hero{background:var(--night);color:var(--night-fg);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--night-line) 1px,transparent 1px),linear-gradient(90deg,var(--night-line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 20%,transparent 75%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px 72px}
-.hero .wrap > *{min-width:0}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:44px 52px}}
-.kicker{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-top:6px}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#7EE2AE;background:rgba(76,203,143,.1);border:1px solid rgba(76,203,143,.28);padding:4px 11px;border-radius:99px}
-.status i{width:7px;height:7px;border-radius:50%;background:#4CCB8F;box-shadow:0 0 0 3px rgba(76,203,143,.25)}
-.hero h1{font-size:clamp(40px,6vw,66px);font-weight:800;line-height:1.02;margin-top:22px}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.name-line{display:flex;align-items:baseline;gap:12px;margin-top:20px;flex-wrap:wrap}
-.name-line b{font-family:var(--f-display);font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.01em}
-.name-line .dev{font-family:var(--f-hi-display);font-size:clamp(22px,2.4vw,27px);color:var(--night-muted)}
-.lede{color:var(--night-muted);font-size:18px;max-width:52ch;margin-top:18px}
-.lede strong{color:var(--night-fg);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--night-line);color:var(--night-fg);background:var(--night-2)}
 .btn:hover{border-color:var(--amber)}
@@ -88,39 +51,6 @@ nav ul a:hover{color:var(--night-fg)}
 .social{display:flex;gap:20px;margin-top:18px;font-size:14.5px;font-weight:600}
 .social a{color:var(--night-muted)}
 .social a:hover{color:var(--night-fg)}
-
-/* console */
-.console{background:#070B19;border:1px solid var(--night-line);border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;font-family:var(--f-mono);font-size:13.2px;min-width:0}
-.console-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--night-line);color:var(--night-muted);font-size:12px}
-.console-bar i{width:10px;height:10px;border-radius:50%;background:var(--night-line)}
-.console-bar .title{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.console-bar button{margin-left:auto;background:none;border:1px solid var(--night-line);color:var(--night-muted);border-radius:6px;padding:2px 9px;font-family:var(--f-mono);font-size:11.5px}
-.console-bar button:hover{color:var(--night-fg);border-color:var(--night-muted)}
-.claims{list-style:none;margin:0;padding:12px 14px 6px}
-.claim{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--night-line);line-height:1.5}
-.claim:last-child{border-bottom:0}
-.claim .mark{font-weight:700;text-align:center}
-.claim .text{color:var(--night-fg);min-width:0}
-.claim .src{display:block;font-size:11.5px;margin-top:2px;color:var(--night-muted)}
-.claim.ok .mark{color:#4CCB8F}
-.claim.ok .src b{color:#4CCB8F;font-weight:500}
-.claim .src a{color:#F7C46B;text-decoration:none;white-space:nowrap}
-.claim .src a:hover{text-decoration:underline}
-.claim.bad .mark{color:#F07272}
-.claim.bad .orig{text-decoration:line-through;text-decoration-color:#F07272;text-decoration-thickness:2px;color:var(--night-muted)}
-.claim.bad .src b{color:#F07272;font-weight:500}
-.claim .fix{display:block;color:var(--night-fg);margin-top:4px}
-.claim .fix::before{content:"→ ";color:var(--amber)}
-.claim.pending .mark{color:var(--night-muted)}
-.claim.pending .text{color:var(--night-muted)}
-.claim.checking .mark{color:var(--amber);animation:blink .7s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
-.claim .src,.claim .fix{transition:opacity .25s}
-.claim.pending .src,.claim.pending .fix,.claim.checking .src,.claim.checking .fix{opacity:0}
-.tally{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px 12px;border-top:1px solid var(--night-line);font-size:12px;color:var(--night-muted)}
-.tally b{color:var(--night-fg);font-weight:500}
-.tally .zero b{color:#4CCB8F}
-.console-note{font-family:var(--f-body);font-size:13px;color:var(--night-muted);margin-top:12px}
 
 /* ───── sections ───── */
 section{padding-block:80px;scroll-margin-top:54px}
@@ -273,65 +203,109 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+:root{--paper:#fafaf7;--ink:#141a2c;--amber-ink:#2749c8;--amber-soft:#e9eeff;--blue:#244be3}
+.wrap{max-width:1190px;padding-inline:5%}
+@media(min-width:1200px){.wrap{padding-inline:40px}}
+nav{background:#fafaf7f5;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,36px);height:72px;font-weight:600;font-size:15px}
+nav a,.tile,.feature,.social a{text-decoration:none}
+nav a:hover,.social a:hover,.tile:hover h3{color:var(--blue)}
+.logo{margin-right:auto;font:800 32px var(--f-display);letter-spacing:-.08em}
+.logo span,.roleline,.tile h3 span{color:var(--blue)}
+.cv,.intro .btn{border-radius:40px;border:1px solid #b9becb;padding:8px 17px}
+main,section{scroll-margin-top:72px}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;padding-block:clamp(50px,6vw,85px)}
+.available,.feature small,.tile small,.back{font:500 12px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.available{display:flex;align-items:center;gap:10px;color:#39514c}
+.available:before{content:"";background:#11915e;box-shadow:0 0 0 4px #dbf1e6;width:8px;height:8px;border-radius:50%;margin-left:4px}
+h1{font-size:clamp(42px,5.35vw,72px);font-weight:800;letter-spacing:-.068em;line-height:1.06;margin:24px 0 6px}
+.roleline{font:600 clamp(25px,3vw,40px)/1.12 var(--f-display);letter-spacing:-.045em}
+.bio p{max-width:46ch;color:#505970;margin-top:23px;font-size:18px;line-height:1.5}
+.bio strong{color:var(--ink);font-weight:600}
+.intro .btn{color:var(--ink);background:transparent;padding:12px 21px}
+.intro .primary{color:white;background:var(--ink);border-color:var(--ink)}
+.intro .btn:hover{background:var(--blue);color:white}
+.social a{color:#44506b}
+.feature{display:block;background:linear-gradient(135deg,#132cab,#285afa 65%,#1843cf);border-radius:24px;color:white;padding:30px 7%;overflow:hidden;transition:transform .25s}
+.stat{font:800 clamp(56px,6vw,78px)/1.08 var(--f-display);letter-spacing:-.065em;margin:14px 0 0}
+.stat i{font-style:normal;color:#caff96}
+.feature svg{width:117%;height:124px;margin:0 -8.5%;display:block}
+.feature p{line-height:1.4;font-size:16px;color:#f0f5ff}
+.feature span{display:block;margin-top:16px;font-weight:700;font-size:15px}
+#projects{background:#eff1f6;padding-block:54px 70px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.tile{background:white;border-radius:18px;overflow:hidden;transition:transform .25s;border:1px solid #dde1ed}
+.tile img{width:100%;aspect-ratio:1.75;object-fit:cover;object-position:top}
+.tile div{padding:22px}
+.tile h3{font-size:26px;margin:6px 0;letter-spacing:-.04em}
+.tile h3 span{float:right}
+.tile p,.tile small{color:var(--muted);line-height:1.45}
+.tile small{font-size:11px}
+.tile:hover,.feature:hover{transform:translateY(-4px)}
+.back{display:inline-block;margin-bottom:30px}
+.case{padding-top:36px;background:white}
+.win .big{color:var(--blue)}
+@media(max-width:820px){
+.intro,.tiles{grid-template-columns:1fr;gap:26px}
+.intro{padding-block:40px}
+h1{font-size:clamp(34px,9.5vw,66px)}
+.feature svg{height:100px}
+nav .wrap{height:62px;font-size:13px;gap:13px}
+.cv{padding:6px 10px}
+.intro .btn{padding:10px 15px;font-size:14px}
+.feature{padding-block:23px}
+.available{font-size:11px}
+.bio p{font-size:17px}
+.copy code{font-size:14px;max-width:100%}
+}
+@media(max-width:510px){nav a[href="#contact"]{display:none}.logo{font-size:25px}.feature small{font-size:10px}}
+h1,.stat,.roleline{letter-spacing:-.025em;word-spacing:.045em}
+h1{font-size:clamp(38px,5vw,67px)}
+@media(max-width:820px){h1{font-size:clamp(30px,9.3vw,62px)}}
+
+.bench{display:grid;grid-template-columns:1.3fr 1fr;gap:24px 6%;padding:clamp(16px,3vw,36px);margin:30px 0;border-radius:20px;background:#eef2ff}
+.bench h3{font-size:clamp(24px,3vw,34px);line-height:1.14;margin:12px 0}
+.bench p{color:#404965;margin-top:8px;line-height:1.5}
+.bench table{text-align:left;width:100%;font-size:14px;border-spacing:0}
+.bench caption{text-align:left;font-weight:bold;margin-bottom:8px}
+.bench th,.bench td{border-top:1px solid #c7d0eb;padding:5px 2px}
+.bench meter{display:block;width:90%;height:12px}
+.bench meter::-webkit-meter-optimum-value{background:var(--blue)}
+.limits{grid-column:1/-1;border-top:1px solid #c7d0eb;padding-top:18px}
+.limits .links{color:var(--blue);font-size:15px}
+@media(max-width:800px){.bench{grid-template-columns:minmax(0,1fr)}.bench table{font-size:13px}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top"><i aria-hidden="true"></i>Shubham Pandey</a>
-    <ul>
-      <li><a href="#samajh">Samajh</a></li>
-      <li><a href="#sarathi"><span class="long">Gita </span>Sarathi</a></li>
-      <li class="opt2"><a href="#cricket">Cricket AI</a></li>
-      <li class="nav-opt"><a href="#experience">Experience</a></li>
-      <li><a class="nav-cta" href="resume.pdf">Resume</a></li>
-    </ul>
-  </div>
-</nav>
-
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top" aria-label="Shubham Pandey home">SP<span>.</span></a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf">Résumé ↗</a></div></nav>
 <main id="top">
-<!-- ───────────── HERO ───────────── -->
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="status"><i aria-hidden="true"></i>Open to AI engineering roles</div>
-      <div class="name-line"><b>Shubham Pandey</b><span class="dev" lang="hi">शुभम पांडेय</span></div>
-      <div class="kicker">Generative AI Engineer · India</div>
-      <h1>I build LLM systems that <em>check their own work.</em></h1>
-      <p class="lede">Retrieval, document extraction, evaluation and guardrails, on a solid <strong>Python and data-engineering</strong> base. GenAI platforms at Impetus Technologies today; ETL and data pipelines at TCS before that.</p>
-      <div class="cta">
-        <a class="btn primary" href="resume.pdf">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Resume (PDF)</a>
-        <a class="btn" href="#samajh">Try my projects ↓</a>
-      </div>
-      <div class="social"><a href="https://github.com/AmShubh45" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shubham-pandey-34b499195/" rel="noopener">LinkedIn</a><a href="#contact">Email</a></div>
-    </div>
-
-    <div>
-      <div class="console" role="region" aria-label="Fact-check of this introduction">
-        <div class="console-bar"><i></i><i></i><i></i><span class="title">fact_check(intro_draft, source="resume.pdf")</span><button type="button" id="replay" hidden>replay</button></div>
-        <ol class="claims" id="claims">
-          <li class="claim ok"><span class="mark" aria-hidden="true">✓</span><span class="text">Generative AI Engineer at Impetus Technologies.<span class="src"><b>verified</b> · Oct 2025 – present · <a href="#experience">proof ↓</a></span></span></li>
-          <li class="claim ok"><span class="mark" aria-hidden="true">✓</span><span class="text">Cut repeat-query latency from 35 s to 2 s with LLM response caching.<span class="src"><b>verified</b> · sales RAG, in production · <a href="#experience">proof ↓</a></span></span></li>
-          <li class="claim ok"><span class="mark" aria-hidden="true">✓</span><span class="text">Raised document-extraction accuracy from 60% to 85%+.<span class="src"><b>verified</b> · finance document pilot · <a href="#experience">proof ↓</a></span></span></li>
-          <li class="claim ok"><span class="mark" aria-hidden="true">✓</span><span class="text">Built Samajh: tests that show <i>why</i> students go wrong.<span class="src"><b>verified</b> · live project · <a href="#samajh">try it ↓</a></span></span></li>
-          <li class="claim ok"><span class="mark" aria-hidden="true">✓</span><span class="text">Built Gita Sarathi: spoken answers grounded in the Gita's exact verses.<span class="src"><b>verified</b> · live project · <a href="#sarathi">try it ↓</a></span></span></li>
-        </ol>
-        <div class="tally" id="tally"><span><b>5</b> claims</span><span class="zero"><b>5</b> verified</span><span><b>0</b> without proof</span></div>
-      </div>
-      <p class="console-note">Every claim here was checked against my resume and links to its proof on this page.</p>
-    </div>
-  </div>
+<header class="wrap intro">
+<div class="bio">
+<div class="available">Open to roles · India &amp; remote</div>
+<h1>Shubham Pandey</h1>
+<div class="roleline">Generative AI Engineer</div>
+<p>I build retrieval and document AI systems with Python and AWS at <strong>Impetus Technologies</strong>. Previously, I built data pipelines at <strong>TCS</strong>.</p>
+<div class="cta"><a class="btn primary" href="#projects">Explore projects ↓</a><a class="btn" href="mailto:shubhampandey45.sp@gmail.com">Email me ↗</a></div>
+<div class="social"><a href="https://github.com/AmShubh45">GitHub ↗</a><a href="https://www.linkedin.com/in/shubham-pandey-34b499195/">LinkedIn ↗</a></div>
+</div>
+<a class="feature" href="#experience">
+<small>Production RAG &nbsp; / &nbsp; Impetus</small>
+<div class="stat">35s <i>→</i> 2s</div>
+<b>Repeat-query latency</b>
+<svg viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-10 18 C125 -40 133 205 257 85 S390 -20 510 56" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 21 C125 -34 133 198 257 84 S390 -13 510 58" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 24 C125 -28 133 191 257 83 S390 -6 510 60" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 27 C125 -22 133 184 257 82 S390 1 510 62" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 30 C125 -16 133 177 257 81 S390 8 510 64" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 33 C125 -10 133 170 257 80 S390 15 510 66" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 36 C125 -4 133 163 257 79 S390 22 510 68" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 39 C125 2 133 156 257 78 S390 29 510 70" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 42 C125 8 133 149 257 77 S390 36 510 72" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 45 C125 14 133 142 257 76 S390 43 510 74" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 48 C125 20 133 135 257 75 S390 50 510 76" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 51 C125 26 133 128 257 74 S390 57 510 78" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 54 C125 32 133 121 257 73 S390 64 510 80" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 57 C125 38 133 114 257 72 S390 71 510 82" fill="none" stroke="#c8fe82" opacity="1" stroke-width="3"/><path d="M-10 60 C125 44 133 107 257 71 S390 78 510 84" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 63 C125 50 133 100 257 70 S390 85 510 86" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 66 C125 56 133 93 257 69 S390 92 510 88" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 69 C125 62 133 86 257 68 S390 99 510 90" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 72 C125 68 133 79 257 67 S390 106 510 92" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 75 C125 74 133 72 257 66 S390 113 510 94" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 78 C125 80 133 65 257 65 S390 120 510 96" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 81 C125 86 133 58 257 64 S390 127 510 98" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 84 C125 92 133 51 257 63 S390 134 510 100" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 87 C125 98 133 44 257 62 S390 141 510 102" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 90 C125 104 133 37 257 61 S390 148 510 104" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 93 C125 110 133 30 257 60 S390 155 510 106" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 96 C125 116 133 23 257 59 S390 162 510 108" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 99 C125 122 133 16 257 58 S390 169 510 110" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/><path d="M-10 102 C125 128 133 9 257 57 S390 176 510 112" fill="none" stroke="#c6e5ff" opacity="0.56" stroke-width="1"/>
+</svg>
+<p>I cached answers by deal in PostgreSQL so sales reps could revisit a question without waiting for the model.</p>
+<span>View experience ↘</span></a>
 </header>
-
-<!-- ───────────── SAMAJH ───────────── -->
-<section id="samajh">
-  <div class="wrap">
-    <div class="eyebrow">Project 01 · Samajh (समझ, "understanding")</div>
+<section id="projects"><div class="wrap"><div class="eyebrow">Interactive demos</div><h2 class="sec-title">Selected projects</h2><div class="tiles"><a class="tile" href="#sarathi"><img src="assets/gita-sarathi.webp" alt=""><div><small>Voice AI · Retrieval</small><h3>Gita Sarathi <span>↗</span></h3><p>Explore a 36-prompt retrieval benchmark and try the verse selector.</p></div></a><a class="tile" href="#samajh"><img src="assets/samajh-report.webp" alt=""><div><small>Education · Model evaluation</small><h3>Samajh <span>↗</span></h3><p>See how a wrong answer reveals a student’s misconception.</p></div></a><a class="tile" href="#cricket"><img src="assets/cricket-broadcast.webp" alt=""><div><small>Streaming · Hindi speech</small><h3>Cricket AI <span>↗</span></h3><p>Replay a match with commentary checked against the score.</p></div></a></div></div></section>
+<section id="samajh" class="case">
+  <div class="wrap"><a class="back" href="#projects">← All projects</a>
+    <div class="eyebrow">Project 02 · Samajh (समझ, "understanding")</div>
     <h2 class="sec-title">Pick a wrong answer. Samajh tells you why.</h2>
     <p class="sec-intro">Marks show how much went wrong. Samajh shows why. Every wrong option is tied to a specific misconception, so one short test tells a teacher what each student misunderstood and how to re-teach it. This is a real question from the app; try it.</p>
-    <div class="pills"><span class="pill live">Live</span><span class="pill">Launching to UP exam aspirants, Nov 2026</span><span class="pill">Hindi + English</span></div>
+    <div class="pills"><span class="pill live">Live</span><span class="pill">Hindi + English</span></div>
 
     <div class="grid-2">
       <!-- interactive quiz -->
@@ -381,21 +355,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <figure class="shot">
-      <div class="frame"><picture><source srcset="assets/samajh-report.webp" type="image/webp"><img src="assets/samajh-report.jpg" width="1280" height="800" loading="lazy" alt="Samajh class diagnostic report: 18 students, 71% average, 12 misconceptions ranked by how many students hold each one, with a teaching tip for each."></picture></div>
+      <div class="frame"><picture><img src="assets/samajh-report.webp" width="1280" height="800" loading="lazy" alt="Samajh class diagnostic report: 18 students, 71% average, 12 misconceptions ranked by how many students hold each one, with a teaching tip for each."></picture></div>
       <figcaption>What a teacher gets: misconceptions ranked by how many students hold them, each with a teaching move. Demo school, sample data, fictional students.</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ───────────── GITA SARATHI ───────────── -->
-<section id="sarathi" class="sarathi">
-  <div class="wrap">
-    <div class="eyebrow">Project 02 · Gita Sarathi (गीता सारथी, "the charioteer")</div>
+<section id="sarathi" class="case">
+  <div class="wrap"><a class="back" href="#projects">← All projects</a>
+    <div class="eyebrow">Project 01 · Gita Sarathi (गीता सारथी, "the charioteer")</div>
     <h2 class="sec-title">Say what you're going through. Hear what the Gita actually says.</h2>
     <p class="sec-intro">Speak in Hindi, Hinglish or English and the answer is spoken back: exact verses, who said them to whom, and what they mean for you. The model never writes scripture; it only picks verses, and their text is copied from a verified source. Pick a feeling to see which verses the app's own retriever chooses.</p>
     <div class="pills"><span class="pill live">Live</span><span class="pill">Voice in, voice out</span><span class="pill">हिंदी · Hinglish · English</span></div>
 
-    <div class="grid-2">
+    <article class="bench"><div><div class="eyebrow">Offline retrieval test</div><h3>26 of 36 prompts returned a target verse in the top five.</h3>
+<p>BM25 alone found a target for 9 prompts. Adding the multilingual topic index raised that count to 26. The English tokenizer skips Devanagari, so BM25 alone returned nothing for Hindi.</p></div>
+<table><caption>Prompts with a top-five match</caption><thead><tr><th>Language</th><th>BM25</th><th>Combined</th></tr></thead><tbody><tr><th scope="row">English</th><td>5 / 12<meter min="0" max="12" value="5"></meter></td><td>10 / 12<meter min="0" max="12" value="10"></meter></td></tr><tr><th scope="row">Hindi</th><td>0 / 12<meter min="0" max="12" value="0"></meter></td><td>8 / 12<meter min="0" max="12" value="8"></meter></td></tr><tr><th scope="row">Hinglish</th><td>4 / 12<meter min="0" max="12" value="4"></meter></td><td>8 / 12<meter min="0" max="12" value="8"></meter></td></tr><tr><th scope="row">Overall</th><td>9 / 36<meter min="0" max="36" value="9"></meter></td><td>26 / 36<meter min="0" max="36" value="26"></meter></td></tr></tbody></table>
+<div class="limits"><b>What still fails</b><p>All three versions of the question about taking credit for a team’s success missed the target verses. So did the questions about eating and sleeping in moderation.</p>
+<p>These are 12 synthetic scenarios in three languages. The labels draw on the same topic index and need independent review. This test excludes Gemini, speech and answer quality.</p>
+<div class="links"><a href="benchmark/prompts.tsv" download>Test prompts ↓</a><a href="benchmark/results.json">Ranked results ↗</a><a href="benchmark/run.py" download>Python script ↓</a><a href="benchmark/README.md">Method ↗</a></div></div></article><div class="grid-2">
       <div class="demo" id="gita">
         <div class="demo-head"><span class="label">What are you carrying?</span><span class="label">retriever output</span></div>
         <div class="demo-body">
@@ -438,15 +417,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <figure class="shot">
-      <div class="frame"><picture><source srcset="assets/gita-sarathi.webp" type="image/webp"><img src="assets/gita-sarathi.jpg" width="1280" height="800" loading="lazy" alt="Gita Sarathi home screen: a microphone button to ask by voice, a text box, options for spoken answers, conversation mode, Live beta and answer language, and example questions in Hindi, Hinglish and English."></picture></div>
+      <div class="frame"><picture><img src="assets/gita-sarathi.webp" width="1280" height="800" loading="lazy" alt="Gita Sarathi home screen: a microphone button to ask by voice, a text box, options for spoken answers, conversation mode, Live beta and answer language, and example questions in Hindi, Hinglish and English."></picture></div>
       <figcaption>Tap the mic and talk. Answers are spoken back; conversation mode listens again for the next question.</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ───────────── CRICKET ───────────── -->
-<section id="cricket">
-  <div class="wrap">
+<section id="cricket" class="case">
+  <div class="wrap"><a class="back" href="#projects">← All projects</a>
     <div class="eyebrow">Project 03 · Real-time AI commentary</div>
     <h2 class="sec-title">Ball by ball, in Hindi. Every line fact-checked against the score.</h2>
     <p class="sec-intro">A live engine that turns match data into spoken Hindi commentary with four AI personas. These are real lines the engine generated during a scripted demo match; step through them.</p>
@@ -493,7 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <figure class="shot">
-      <div class="frame"><picture><source srcset="assets/cricket-broadcast.webp" type="image/webp"><img src="assets/cricket-broadcast.jpg" width="1280" height="720" loading="lazy" alt="Broadcast overlay: wagon wheel, win probability, batter on strike, the AI commentator Josh Bhai and the scoreboard."></picture></div>
+      <div class="frame"><picture><img src="assets/cricket-broadcast.webp" width="1280" height="720" loading="lazy" alt="Broadcast overlay: wagon wheel, win probability, batter on strike, the AI commentator Josh Bhai and the scoreboard."></picture></div>
       <figcaption>The full broadcast overlay that streamers add to OBS, during the same demo replay.</figcaption>
     </figure>
 
@@ -504,7 +483,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="experience">
   <div class="wrap">
     <div class="eyebrow">Experience</div>
-    <h2 class="sec-title">Where I ship this for a living.</h2>
+    <h2 class="sec-title">Experience &amp; education</h2>
     <div class="timeline">
       <div class="job">
         <div class="when">Oct 2025 – present<br>Remote, India</div>
@@ -513,7 +492,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div class="role">Generative AI Engineer</div>
           <div class="wins">
             <div class="win"><div class="ctx">Sales RAG · production</div><div class="big">35 s → 2 s</div><p>repeat-query latency with deal-aware LLM response caching, 3–5 fewer LLM calls per user.</p></div>
-            <div class="win"><div class="ctx">Document AI · pilot</div><div class="big">60% → 85%+</div><p>extraction accuracy, driven by an automated evaluation that compares each PDF with its extraction.</p></div>
+            <div class="win"><div class="ctx">Document AI · pilot</div><div class="big">60% → 85%+</div><p>extraction accuracy on a QA set of 90+ documents, driven by an automated evaluation that compares each PDF with its extraction.</p></div>
             <div class="win"><div class="ctx">Sales RAG · production</div><div class="big">200+<small>users</small></div><p>sales reps on AWS Bedrock RAG; daily AI nudges across 5,000+ deals.</p></div>
           </div>
           <ul>
@@ -566,34 +545,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Shubham Pandey</span><span>Hand-written HTML, no frameworks. Hosted on GitHub Pages.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Shubham Pandey</span><span><a href="#top">Back to top ↑</a></span></div></footer>
 
 <script>
 (() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ── 1. Hero fact-check console ── */
-  const claims = [...document.querySelectorAll("#claims .claim")];
-  const finals = claims.map(c => c.className);
-  const replay = document.getElementById("replay");
-  const tally = document.getElementById("tally");
-  let timers = [];
-  function runCheck() {
-    timers.forEach(clearTimeout); timers = [];
-    claims.forEach(c => { c.className = "claim pending"; c.querySelector(".mark").textContent = "·"; });
-    tally.style.opacity = "0";
-    claims.forEach((c, i) => {
-      const at = 500 + i * 900;
-      timers.push(setTimeout(() => { c.className = "claim checking"; c.querySelector(".mark").textContent = "?"; }, at));
-      timers.push(setTimeout(() => {
-        c.className = finals[i];
-        c.querySelector(".mark").textContent = finals[i].includes("bad") ? "✗" : "✓";
-      }, at + 600));
-    });
-    timers.push(setTimeout(() => { tally.style.transition = "opacity .4s"; tally.style.opacity = "1"; replay.hidden = false; }, 500 + claims.length * 900 + 200));
-  }
-  if (!reduce) { runCheck(); } else { replay.hidden = false; }
-  replay.addEventListener("click", runCheck);
+ function show(){
+ const id=location.hash.slice(1);
+ document.querySelectorAll('.case').forEach(c=>c.hidden=c.id!==id);
+ const target=document.getElementById(id);
+ if(target)target.scrollIntoView({behavior:'instant'});
+ }
+ window.addEventListener('hashchange',show); show();
 
   /* ── 2. Samajh quiz (content from Samajh's TRIG chapter) ── */
   const MIS = {
